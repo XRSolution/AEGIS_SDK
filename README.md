@@ -13,6 +13,13 @@ Function reference for the AEGIS Converter SDK by XR Solution. Use the SDK to co
 | [vuesdk](docs/en/vuesdk.md) | `.vue` only: analytic geometry, hierarchy, properties, async | 46 |
 | [fbx2xrd](docs/en/fbx2xrd.md) | Convert FBX to .xrd | 4 |
 
+## C++ and C#
+
+The functions above are plain C. Ready-made wrappers are available for both languages.
+
+- [C++ API](docs/en/cpp.md): header-only, C++17
+- [C# API](docs/en/csharp.md): .NET Standard 2.0 and .NET 8
+
 ## Which one to use
 
 - To convert files only: a converter DLL or its CLI

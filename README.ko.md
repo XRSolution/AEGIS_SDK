@@ -13,6 +13,13 @@ XR Solution의 AEGIS 변환기 SDK 함수 문서입니다. 여러 3D CAD · BIM 
 | [vuesdk](docs/ko/vuesdk.md) | `.vue` 전용: 해석 형상, 계층, 속성, 비동기 | 46 |
 | [fbx2xrd](docs/ko/fbx2xrd.md) | FBX를 .xrd로 변환 | 4 |
 
+## C++와 C#
+
+위 함수는 모두 C 함수입니다. 두 언어에서 바로 쓸 수 있는 래퍼를 제공합니다.
+
+- [C++ API](docs/ko/cpp.md): 헤더만 포함, C++17
+- [C# API](docs/ko/csharp.md): .NET Standard 2.0, .NET 8
+
 ## 무엇을 쓸까
 
 - 파일을 다른 형식으로 바꾸기만 하면: 변환기 DLL 또는 CLI
