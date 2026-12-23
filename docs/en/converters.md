@@ -108,11 +108,13 @@ int main(void)
 | [`creo2xrd`](#creo2xrd) | PTC Creo and Pro/ENGINEER `.prt` `.asm` | `.xrd` |
 | [`dgn2xrd`](#dgn2xrd) | MicroStation `.dgn`, PDS FrameWorks `.prp` | `.xrd` |
 | [`glb2xrd`](#glb2xrd) | glTF 2.0 `.glb` | `.xrd` |
+| [`dwg2xrd`](#dwg2xrd) | AutoCAD `.dwg` | `.xrd`, `.xrddrawing` |
 | [`igs2xrd`](#igs2xrd) | IGES `.igs` `.iges` | `.xrd` |
 | [`jt2xrd`](#jt2xrd) | Siemens JT 8.x, 9.x and 10.x `.jt` | `.xrd` |
 | [`max2xrd`](#max2xrd) | 3ds Max `.max` | `.xrd` |
 | [`nwd2xrd`](#nwd2xrd) | Navisworks `.nwd` `.nwc` | `.xrd` |
 | [`nx2xrd`](#nx2xrd) | Siemens NX `.prt` | `.xrd` |
+| [`parasolid2xrd`](#parasolid2xrd) | Parasolid `.x_t` `.x_b` `.xmt_txt` `.xmt_bin` | `.xrd` |
 | [`prc2xrd`](#prc2xrd) | PRC `.prc`, 3D PDF `.pdf` (PRC) | `.xrd` |
 | [`rvt2xrd`](#rvt2xrd) | Autodesk Revit `.rvt` | `.xrd` |
 | [`solidworks2xrd`](#solidworks2xrd) | SolidWorks `.SLDPRT` `.SLDASM` | `.xrd` |
@@ -163,6 +165,7 @@ Not every converter supports every option. Run `<converter> --help` for the comp
 | `--backfaces <auto\|on\|off>` | Back-face triangles for double-sided faces |
 | `--to sat` | Write SAT 7.0 instead of .xrd |
 | `--no-xbrp` | Omit exact-geometry data |
+| `--no-edges` | Omit face boundary lines |
 | `--dry-run` | Count only; write nothing |
 
 ### catia2xrd
@@ -203,6 +206,17 @@ Not every converter supports every option. Run `<converter> --help` for the comp
 | `--assume-yup` | Treat unmarked files as Y-up |
 | `--format <7..13>` | Output .xrd version |
 | `--tree [N]` | Print the node tree only (inspection) |
+
+### dwg2xrd
+
+The output format depends on the content. Flat drawings are saved as `.xrddrawing`, a 2D drawing format, and models with solids as `.xrd`; the extension of the output file is changed to match. With `--machine`, `@R kind` (2D or 3D) and `@R out` (the actual output path) report the result.
+
+| Option | Description |
+|---|---|
+| `--mode <auto\|2d\|3d>` | Choose 2D or 3D output (default auto) |
+| `--unit <mm>` | 3D: millimeters per drawing unit |
+| `--tol <mm>` | 3D: chord tolerance for curved solids |
+| `--no-lines` | 3D: write faces only, without lines |
 
 ### igs2xrd
 
@@ -250,6 +264,15 @@ Not every converter supports every option. Run `<converter> --help` for the comp
 | `--brep-tol <mm>` | B-rep chord tolerance (default 0.05) |
 | `--lightweight` | Prefer the lightweight representation |
 | `--no-pmi` | Omit PMI |
+
+### parasolid2xrd
+
+| Option | Description |
+|---|---|
+| `--tol <mm>` | Chord tolerance (default: relative to model size) |
+| `--angle <deg>` | Maximum angle per arc segment (default 20) |
+| `--no-wires` | Omit wires |
+| `--no-normals` | Omit normals |
 
 ### prc2xrd
 

@@ -108,7 +108,7 @@ Converter options are the same as in [Converter DLLs](converters.md).
 
 ## `.vue` — vuesdk
 
-Commonly used functions. See [vuesdk](vuesdk.md) for the full list.
+Commonly used functions. See [vuesdk](vuesdk.md) for the full list and the [C++ samples](../../samples/vue/README.md) for runnable code.
 
 | C | C++ |
 |---|---|

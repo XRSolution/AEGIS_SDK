@@ -408,6 +408,10 @@ Waits for the job to finish, then releases it. Safe to call with NULL. Do not ca
 | 6 `VUE_E_UNSUPPORTED` | Not supported |
 | 7 `VUE_E_LICENSE` | Not licensed |
 
+## Samples
+
+C++ and C# sample projects are in [samples/vue](../../samples/vue/README.md). They cover file information, analytic geometry, hierarchy and properties, OBJ export and asynchronous opening.
+
 ## Example
 
 ```c

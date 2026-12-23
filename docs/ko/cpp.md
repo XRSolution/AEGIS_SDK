@@ -108,7 +108,7 @@ int main()
 
 ## `.vue` — vuesdk
 
-자주 쓰는 함수입니다. 전체 함수는 [vuesdk](vuesdk.md) 문서를 보세요.
+자주 쓰는 함수입니다. 전체 함수는 [vuesdk](vuesdk.md) 문서를, 실행할 수 있는 예제는 [C++ 샘플](../../samples/vue/README.ko.md)을 보세요.
 
 | C | C++ |
 |---|---|

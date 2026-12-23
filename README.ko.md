@@ -8,7 +8,7 @@ XR Solution의 AEGIS 변환기 SDK 함수 문서입니다. 여러 3D CAD · BIM 
 
 | 구성 | 용도 | 함수 |
 |---|---|---|
-| [변환기 DLL](docs/ko/converters.md) | 파일을 파일로 변환(변환기 23개, 함수는 공통) | 4 |
+| [변환기 DLL](docs/ko/converters.md) | 파일을 파일로 변환(변환기 25개, 함수는 공통) | 4 |
 | [aegisx](docs/ko/aegisx.md) | 15개 형식을 트리와 메시로 읽고 .xrd로 저장 | 29 |
 | [vuesdk](docs/ko/vuesdk.md) | `.vue` 전용: 해석 형상, 계층, 속성, 비동기 | 46 |
 | [fbx2xrd](docs/ko/fbx2xrd.md) | FBX를 .xrd로 변환 | 4 |
@@ -20,6 +20,10 @@ XR Solution의 AEGIS 변환기 SDK 함수 문서입니다. 여러 3D CAD · BIM 
 - [C++ API](docs/ko/cpp.md): 헤더만 포함, C++17
 - [C# API](docs/ko/csharp.md): .NET Standard 2.0, .NET 8
 
+## 샘플
+
+- [vuesdk C++ · C# 샘플](samples/vue/README.ko.md): 파일 정보, 해석 형상, 계층과 속성, OBJ 내보내기, 비동기 열기
+
 ## 무엇을 쓸까
 
 - 파일을 다른 형식으로 바꾸기만 하면: 변환기 DLL 또는 CLI
@@ -28,7 +32,7 @@ XR Solution의 AEGIS 변환기 SDK 함수 문서입니다. 여러 3D CAD · BIM 
 
 ## 사용권과 문의
 
-이 저장소에는 문서만 있습니다. SDK 파일과 사용권은 XR Solution에 문의하세요.
+이 저장소에는 문서와 샘플 코드가 있습니다. SDK 파일과 사용권은 XR Solution에 문의하세요.
 
 - 웹사이트: https://www.xrsolution.net
 

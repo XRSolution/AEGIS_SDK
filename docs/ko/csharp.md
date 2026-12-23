@@ -92,7 +92,7 @@ Console.WriteLine($"{stats.Triangles} triangles");
 
 ## `.vue` — vuesdk
 
-자주 쓰는 멤버입니다.
+자주 쓰는 멤버입니다. 실행할 수 있는 예제는 [C# 샘플](../../samples/vue/README.ko.md)을 보세요.
 
 | C | C# |
 |---|---|

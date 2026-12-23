@@ -92,7 +92,7 @@ Converter options are the same as in [Converter DLLs](converters.md).
 
 ## `.vue` — vuesdk
 
-Commonly used members.
+Commonly used members. See the [C# samples](../../samples/vue/README.md) for runnable code.
 
 | C | C# |
 |---|---|

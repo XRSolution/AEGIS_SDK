@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Build with: dotnet build -c Release -p:VueSdkDir=C:\AEGIS\vuesdk
+       VueSdkDir is the folder of the vuesdk package. Its bin folder holds Xrs.VueSdk.dll,
+       vuesdk.dll, xrdlicense.dll and aegis.lic. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>VueSample</AssemblyName>
+    <RootNamespace>VueSample</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <VueSdkDir Condition="'$(VueSdkDir)' == ''">$(VUESDK_DIR)</VueSdkDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Xrs.VueSdk" HintPath="$(VueSdkDir)/bin/Xrs.VueSdk.dll" />
+    <None Include="$(VueSdkDir)/bin/*" Exclude="$(VueSdkDir)/bin/Xrs.VueSdk.*"
+          Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CheckVueSdkDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(VueSdkDir)/bin/Xrs.VueSdk.dll')"
+           Text="Set the SDK folder: dotnet build -p:VueSdkDir=C:\AEGIS\vuesdk" />
+  </Target>
+</Project>

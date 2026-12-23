@@ -108,11 +108,13 @@ int main(void)
 | [`creo2xrd`](#creo2xrd) | PTC Creo · Pro/ENGINEER `.prt` `.asm` | `.xrd` |
 | [`dgn2xrd`](#dgn2xrd) | MicroStation `.dgn`, PDS FrameWorks `.prp` | `.xrd` |
 | [`glb2xrd`](#glb2xrd) | glTF 2.0 `.glb` | `.xrd` |
+| [`dwg2xrd`](#dwg2xrd) | AutoCAD `.dwg` | `.xrd`, `.xrddrawing` |
 | [`igs2xrd`](#igs2xrd) | IGES `.igs` `.iges` | `.xrd` |
 | [`jt2xrd`](#jt2xrd) | Siemens JT 8.x · 9.x · 10.x `.jt` | `.xrd` |
 | [`max2xrd`](#max2xrd) | 3ds Max `.max` | `.xrd` |
 | [`nwd2xrd`](#nwd2xrd) | Navisworks `.nwd` `.nwc` | `.xrd` |
 | [`nx2xrd`](#nx2xrd) | Siemens NX `.prt` | `.xrd` |
+| [`parasolid2xrd`](#parasolid2xrd) | Parasolid `.x_t` `.x_b` `.xmt_txt` `.xmt_bin` | `.xrd` |
 | [`prc2xrd`](#prc2xrd) | PRC `.prc`, 3D PDF `.pdf` (PRC) | `.xrd` |
 | [`rvt2xrd`](#rvt2xrd) | Autodesk Revit `.rvt` | `.xrd` |
 | [`solidworks2xrd`](#solidworks2xrd) | SolidWorks `.SLDPRT` `.SLDASM` | `.xrd` |
@@ -163,6 +165,7 @@ int main(void)
 | `--backfaces <auto\|on\|off>` | 양면 면의 뒷면 삼각형 |
 | `--to sat` | .xrd 대신 SAT 7.0으로 출력 |
 | `--no-xbrp` | 정밀 형상 데이터를 넣지 않음 |
+| `--no-edges` | 면 경계선을 넣지 않음 |
 | `--dry-run` | 쓰지 않고 개수만 확인 |
 
 ### catia2xrd
@@ -203,6 +206,17 @@ int main(void)
 | `--assume-yup` | 표시가 없는 파일을 Y-up으로 간주 |
 | `--format <7..13>` | 출력 .xrd 버전 |
 | `--tree [N]` | 노드 트리만 출력(검사용) |
+
+### dwg2xrd
+
+출력 형식은 내용에 따라 정해집니다. 평면 도면은 2D 도면 형식인 `.xrddrawing`, 입체가 있으면 `.xrd`로 저장하며 출력 파일의 확장자도 그에 맞게 바뀝니다. `--machine`을 쓰면 `@R kind`(2D 또는 3D)와 `@R out`(실제 출력 경로)으로 알려 줍니다.
+
+| 옵션 | 설명 |
+|---|---|
+| `--mode <auto\|2d\|3d>` | 2D · 3D 판정을 직접 지정(기본 auto) |
+| `--unit <mm>` | 3D: 도면 1 단위의 mm 값 |
+| `--tol <mm>` | 3D: 솔리드 곡면의 현 오차 |
+| `--no-lines` | 3D: 선을 빼고 면만 출력 |
 
 ### igs2xrd
 
@@ -250,6 +264,15 @@ int main(void)
 | `--brep-tol <mm>` | B-rep 현 오차(기본 0.05) |
 | `--lightweight` | 경량 형상을 우선 사용 |
 | `--no-pmi` | PMI를 넣지 않음 |
+
+### parasolid2xrd
+
+| 옵션 | 설명 |
+|---|---|
+| `--tol <mm>` | 현 오차(기본: 모델 크기 비례) |
+| `--angle <deg>` | 원호 한 마디의 최대 각(기본 20) |
+| `--no-wires` | 와이어를 넣지 않음 |
+| `--no-normals` | 노멀을 넣지 않음 |
 
 ### prc2xrd
 

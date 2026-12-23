@@ -408,6 +408,10 @@ void vue_job_release(vue_job* job);
 | 6 `VUE_E_UNSUPPORTED` | 지원하지 않음 |
 | 7 `VUE_E_LICENSE` | 사용권 없음 |
 
+## 샘플
+
+C++와 C# 샘플 프로젝트가 [samples/vue](../../samples/vue/README.ko.md)에 있습니다. 파일 정보, 해석 형상, 계층과 속성, OBJ 내보내기, 비동기 열기를 다룹니다.
+
 ## 예제
 
 ```c
